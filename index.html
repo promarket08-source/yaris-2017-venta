@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toyota Yaris 2017 - Venta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #0A0A0A; color: #fff; line-height: 1.6; }
+        :root { --primary: #e63946; --success: #25D366; }
+        
+        .hero {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, #0A0A0A, transparent);
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #e63946, #ff6b6b);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .hero h1 { font-size: 3rem; font-weight: 800; margin-bottom: 10px; }
+        .hero h1 span { color: #e63946; }
+        .hero-sub { color: #6c757d; font-size: 1.2rem; margin-bottom: 20px; }
+        .price { font-size: 2.5rem; font-weight: 700; color: #4ade80; margin: 20px 0; }
+        .price small { font-size: 1rem; color: #6c757d; }
+        
+        .btns { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 16px 35px; border-radius: 50px; text-decoration: none;
+            font-weight: 700; font-size: 1rem; transition: all 0.3s;
+        }
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white; box-shadow: 0 10px 30px rgba(37,211,102,0.4);
+        }
+        .btn-whatsapp:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(37,211,102,0.6); }
+        .btn-map { background: transparent; border: 2px solid #e63946; color: #e63946; }
+        .btn-map:hover { background: #e63946; color: white; }
+        
+        .gallery { padding: 60px 20px; max-width: 1200px; margin: 0 auto; }
+        .gallery h2 { text-align: center; font-size: 2rem; margin-bottom: 40px; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .gallery-item { border-radius: 15px; overflow: hidden; aspect-ratio: 4/3; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        
+        .specs { padding: 60px 20px; background: #0f0f0f; }
+        .specs h2 { text-align: center; font-size: 2rem; margin-bottom: 40px; }
+        .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
+        .spec-card { background: #1a1a2e; padding: 25px; border-radius: 15px; text-align: center; border: 1px solid #2a2a4e; }
+        .spec-card i { font-size: 1.8rem; color: #e63946; margin-bottom: 10px; }
+        .spec-card h3 { font-size: 1.3rem; margin-bottom: 5px; }
+        .spec-card p { color: #6c757d; font-size: 0.85rem; }
+        
+        .desc { padding: 60px 20px; max-width: 800px; margin: 0 auto; }
+        .desc h2 { font-size: 2rem; margin-bottom: 30px; color: #e63946; }
+        .desc-text { color: #ccc; margin-bottom: 30px; font-size: 1.1rem; }
+        .desc ul { list-style: none; }
+        .desc li { padding: 12px 0; border-bottom: 1px solid #2a2a4e; display: flex; align-items: center; gap: 12px; }
+        .desc li::before { content: '✓'; color: #4ade80; font-weight: bold; }
+        
+        .warning { background: rgba(230,57,70,0.1); border: 1px solid #e63946; border-radius: 15px; padding: 20px; margin-top: 30px; }
+        .warning h4 { color: #e63946; margin-bottom: 10px; }
+        
+        .location { padding: 60px 20px; background: #0f0f0f; text-align: center; }
+        .location h2 { font-size: 2rem; margin-bottom: 30px; }
+        .map-container { max-width: 800px; margin: 0 auto; border-radius: 20px; overflow: hidden; }
+        
+        .contact { padding: 80px 20px; text-align: center; background: linear-gradient(135deg, #1a1a2e, #16213e); }
+        .contact h2 { font-size: 2rem; margin-bottom: 15px; }
+        .contact p { color: #6c757d; margin-bottom: 30px; }
+        
+        footer { padding: 30px 20px; text-align: center; background: #050505; color: #6c757d; }
+        footer a { color: #e63946; text-decoration: none; }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .price { font-size: 2rem; }
+            .btn { padding: 14px 25px; font-size: 0.9rem; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .btns { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div style="position:relative;z-index:2;">
+            <span class="badge">🚗 Toyota Yaris 2017</span>
+            <h1>Toyota Yaris <span>2017</span></h1>
+            <p class="hero-sub">Automático • 299.000 km • Excelente estado</p>
+            <div class="price">$5.900.000 <small>(conversable)</small></div>
+            <div class="btns">
+                <a href="https://wa.me/56964681874?text=Hola!%20Estoy%20interesado%20en%20el%20Toyota%20Yaris%202017" class="btn btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Contactar
+                </a>
+                <a href="https://www.google.com/maps/search/Villarrica,+Chile" class="btn btn-map" target="_blank">
+                    <i class="fas fa-map-marker-alt"></i> Villarrica
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="gallery">
+        <h2>📸 Galería del Vehículo</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEgtuPJa_wZNgIOoyGLfVNyT5SQpZ0hJvz2M6pVyJ02PxMfUC63ZDlrq39yZvIwCx2V2tsPbTB4usW88VDboKDXSkdaiDvlgyb5365ifm1l7AWqBhW_gOi9O_ZL8gHNJBlkDrTHyySdThdY5l6uZD4sawC4cAYrZQuh07_8r_6KXXBW8RYRYnHB3o9Eyroia" alt="Yaris"></div>
+            <div class="gallery-item"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEjwKHuxHk1NZAtlDh8crJrfpOxu4kLKUp_CbcLe7SRt9aKMxHjyBRhgXIQwn7LyaJKaCuTpx0iVLlkZ7jq-XMvvQl11w2WJwd5o8F_M3fInv7SIvnp9k3HRzlDoKIRYq3amkcb9smiqANSub3G4ZG4pwdD3OI0eYVPjitI2RhWTeAkxgPPs9vENSGhOrWBo" alt="Yaris"></div>
+            <div class="gallery-item"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEhBbbPvNOL5X_i5JdpU0HLQMiCvrqyEd2AD4JfDykPOD7Ya-RnQobJU5LwSxzmeJFT8LOypC2-XRdT9KCPkqeRDkIsbz_xBcZZnobLufwUtiRd0PrBAjNoN2JLJ3mQRr_w1hPSwN2gO8R7xE65MJ9cVjSt5PP_OAn9NIIuTGwO2wd63Mo9-P9fwOTKKOgKp" alt="Yaris"></div>
+            <div class="gallery-item"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEgV8ar8qXQZvEjQb4x-o_4EWonfs7W8ZmjxB2dcl8vLhgv2fKXt1vx86MvJepvr9HMShUpRM0GDAM3CsNsbJfN9EQcBASy9uRJru4Frl4NK4bQTwEeXtO3RXUEtF1iz0qhjDDBW83lSxuxWn35wttbDNomzwyaRZU-W6Cvs7Q-06WIG55FM5EyyyLFw-xVR" alt="Yaris"></div>
+            <div class="gallery-item"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEg0B6A_5-EkKHiouMwEUrvW8ee3RmeOacQWSNEzFoCtICrMpKVGZt-NJAmYOnSUtliatVYxUYChlCWOJI1LRb-Jo8jW-P7e_xt0ZDKeE67mvUR-Hx71xXdV6ADkdYredg7Ejz9iZfx_CHg5UrX-3eF2giVyC7AiQlZN9RxvZrWXZSsoZ-Hp6UFa4ymhkxuf" alt="Yaris"></div>
+            <div class="gallery-item"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEiGjTeO7ZgoEEVlOpz5YMinIceyZriJtjKMw8goKqAlHdd02oH9AvhIfFY5eOQwizAmFnM_YG1ZqQ1aXqC4vrMgogPJMPKgTtZnW0tRfv9-T_cL6ZNNCEQnIZZfBCgCid3UI_p4E-cXup8iDRM4qA69Dn4oZX_TCxsn3OZxwRqECkeS6NySTL0T2CC40_0o" alt="Yaris"></div>
+            <div class="gallery-item"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEhR8PvO2CcFlG1Tl2Yvcu6gQFK7n-mFMDakuZ5muRzkeshgoSXIm3rxYGYp5eBvIjc3yqkNq3d10tt3fnRb4Ah8Wo3XMqI4nfk2Ue3mmGIyX3oiek2NIIEE_J9fz5U2nSg-HuEoJWMeyQrYfWFg598SNupjYdIS1DAtXA5lEeDtcnTEDrxyzbPDxrNmVmZY" alt="Yaris"></div>
+            <div class="gallery-item"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEheDDM9tNDCJnrxwDxDLYeeLYwAmM0jOWROaHG_rSFcu2PQ8xdj5YHuZ7HRCNaMdTvqjfSk-BiH4QgSxr1PWnSAXNPUoG16KKaCEKJnxi65FS0t1L1-keSpkHnVGQWQygiIQanTAmiKFNVuHtxf-PNyVKd8psHPOHAesW1XA9RnjqXDXyjs2xTKwIP3XR-C" alt="Yaris"></div>
+        </div>
+    </section>
+
+    <!-- SPECS -->
+    <section class="specs">
+        <h2>⚙️ Características</h2>
+        <div class="specs-grid">
+            <div class="spec-card"><i class="fas fa-tachometer-alt"></i><h3>299.000 km</h3><p>Kilometraje</p></div>
+            <div class="spec-card"><i class="fas fa-cog"></i><h3>Automático</h3><p>Transmisión</p></div>
+            <div class="spec-card"><i class="fas fa-gas-pump"></i><h3>Gasolina</h3><p>Combustible</p></div>
+            <div class="spec-card"><i class="fas fa-car"></i><h3>1.4</h3><p>Motor</p></div>
+            <div class="spec-card"><i class="fas fa-user"></i><h3>1 Dueño</h3><p>Propietario</p></div>
+            <div class="spec-card"><i class="fas fa-check-circle"></i><h3>Título Limpio</h3><p>Documentación</p></div>
+        </div>
+    </section>
+
+    <!-- DESCRIPCIÓN -->
+    <section class="desc">
+        <h2>📋 Descripción</h2>
+        <p class="desc-text">Se vende Toyota Yaris 2017 automático, vehículo económico, confiable y ideal para trabajo diario (Uber, reparto o uso personal). Se encuentra funcionando y en uso todos los días.</p>
+        <ul>
+            <li>Motor funcionando bien</li>
+            <li>Caja automática operativa</li>
+            <li>Vehículo andando sin problemas para uso diario</li>
+            <li>Papeles al día y transferible</li>
+            <li>Ideal para quien quiera un auto económico</li>
+        </ul>
+        <div class="warning">
+            <h4>⚠️ Detalles a considerar:</h4>
+            <p>• Óptico derecho roto (falta reemplazar)<br>• Bolladura en parachoques delantero derecho</p>
+            <p style="margin-top:10px;color:#6c757d;font-size:0.9rem;">Detalles estéticos a bajo costo - perfecto para usar ya mismo.</p>
+        </div>
+    </section>
+
+    <!-- UBICACIÓN -->
+    <section class="location">
+        <h2>📍 Ubicación - Villarrica</h2>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3075.5!2d-72.218!3d-39.286!2m3!1f0!2f0!3f0!3m2!1s0x961462257628d259%3A0x3e5580b6024b82a1!2sGral.%20Korner%20727%2C%20Villarrica%2C%20Araucan%C3%ADa%2C%20Chile!5e0!3m2!1ses!2scl!4v1777000000000!5m2!1ses!2scl" width="100%" height="350" style="border:0;border-radius:20px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contact">
+        <h2>💬 ¿Interesado?</h2>
+        <p>Contáctanos directamente por WhatsApp</p>
+        <a href="https://wa.me/56964681874?text=Hola!%20Estoy%20interesado%20en%20el%20Toyota%20Yaris%202017" class="btn btn-whatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i> Escribir al WhatsApp
+        </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>🚗 Toyota Yaris 2017 | Venta en Villarrica</p>
+        <p style="font-size:0.8rem;margin-top:10px;">Proyecto de <a href="https://www.instagram.com/tuwebpro360/" target="_blank">@tuwebpro360</a></p>
+    </footer>
+
+</body>
+</html>
